@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kanban board</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header>
+            <h1>kanban</h1>
+            <button id="addBtn">+ new card</button>
+        </header>
+
+        <div class="board">
+            <div class="column" data-col="todo">
+                <div class="col-head">
+                    <span>to do</span>
+                    <span class="badge" id="todoCount">0</span>
+                </div>
+                <div class="cards" id="todoCards"></div>
+            </div>
+
+            <div class="column" data-col="in-progress">
+                <div class="col-head">
+                    <span>in progress</span>
+                    <span class="badge" id="progressCount">0</span>
+                </div>
+                <div class="cards" id="progressCards"></div>
+            </div>
+
+            <div class="column" data-col="done">
+                <div class="col-head">
+                    <span>done</span>
+                    <span class="badge" id="doneCount">0</span>
+                </div>
+                <div class="cards" id="doneCards"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay">
+        <div class="dialog">
+            <h3>new card</h3>
+            <textarea id="cardInput" rows="3" placeholder="what to do?"></textarea>
+            <div class="dialog-actions">
+                <button id="cancelBtn">cancel</button>
+                <button id="addConfirm">add</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

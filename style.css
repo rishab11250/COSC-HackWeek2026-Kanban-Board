@@ -1,0 +1,110 @@
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #f0ede8;
+    color: #2d2a24;
+    padding: 24px 20px;
+    min-height: 100vh;
+}
+.app { max-width: 960px; margin: 0 auto; }
+
+header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 24px;
+}
+h1 { font-size: 1.5rem; text-transform: lowercase; }
+#addBtn {
+    font-family: inherit; font-size: 0.85rem; font-weight: 600;
+    padding: 8px 18px; border-radius: 10px;
+    border: none; background: #2d2a24; color: white;
+    cursor: pointer;
+}
+#addBtn:hover { background: #4a463f; }
+
+.board { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+
+.column {
+    background: #e3dfd7; border-radius: 14px; padding: 14px 10px;
+    min-height: 200px;
+    transition: background 0.15s;
+}
+.column.highlight { background: #d6cfc3; }
+
+.col-head {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 12px; padding: 0 4px;
+    font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em;
+    font-weight: 700; color: #6b6560;
+}
+.badge {
+    background: rgba(0,0,0,0.08); padding: 1px 10px; border-radius: 20px;
+    font-size: 0.7rem;
+}
+
+.cards {
+    display: flex; flex-direction: column; gap: 6px;
+    min-height: 50px; padding: 2px;
+}
+
+.card {
+    background: white; border-radius: 8px; padding: 10px 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 8px; cursor: grab; user-select: none;
+    border: 2px solid transparent;
+    transition: opacity 0.15s, box-shadow 0.15s;
+    touch-action: none;
+    -webkit-touch-callout: none;
+}
+.card:hover { box-shadow: 0 3px 8px rgba(0,0,0,0.08); }
+.card.dragging { opacity: 0.4; }
+.card p { font-size: 0.9rem; line-height: 1.35; word-break: break-word; flex: 1; }
+
+.del-btn {
+    background: none; border: none; cursor: pointer;
+    font-size: 0.75rem; color: #c5bfb5; padding: 2px 4px;
+    border-radius: 4px; flex-shrink: 0;
+}
+.del-btn:hover { color: #d35c4a; background: rgba(211,92,74,0.08); }
+
+/* ghost dragged element */
+.ghost {
+    position: fixed; pointer-events: none; z-index: 999;
+    background: white; border-radius: 8px; padding: 10px 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    font-size: 0.9rem;
+    transform: rotate(3deg);
+    opacity: 0.9;
+    width: 180px;
+}
+
+/* overlay */
+.overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.3);
+    align-items: center; justify-content: center;
+    z-index: 100;
+}
+.overlay.open { display: flex; }
+.dialog {
+    background: white; border-radius: 16px; padding: 24px;
+    width: 90%; max-width: 340px;
+}
+.dialog h3 { font-size: 1rem; margin-bottom: 14px; }
+.dialog textarea {
+    width: 100%; font-family: inherit; font-size: 0.9rem;
+    padding: 10px; border: 2px solid #e3dfd7; border-radius: 8px;
+    resize: vertical; outline: none; margin-bottom: 14px;
+}
+.dialog textarea:focus { border-color: #2d2a24; }
+.dialog-actions { display: flex; gap: 8px; justify-content: flex-end; }
+.dialog-actions button {
+    font-family: inherit; font-size: 0.85rem; font-weight: 600;
+    padding: 8px 18px; border-radius: 8px; border: none; cursor: pointer;
+}
+.dialog-actions button:first-child {
+    background: #f0ede8; color: #6b6560;
+}
+.dialog-actions button:last-child {
+    background: #2d2a24; color: white;
+}
